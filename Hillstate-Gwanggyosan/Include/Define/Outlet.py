@@ -65,7 +65,7 @@ class Outlet(Device):
             "icon": "mdi:power-socket-de"
         }
         if self.check_ha_core_version("2025.10.1"):
-            obj["default_entity_id"] = self.unique_id
+            obj["default_entity_id"] = f"switch." + (self.unique_id)
         else:
             obj["object_id"] = self.unique_id
         self.mqtt_client.publish(topic, json.dumps(obj), 1, retain)
@@ -83,7 +83,7 @@ class Outlet(Device):
                 "state_class": "measurement"
             }
             if self.check_ha_core_version("2025.10.1"):
-                obj["default_entity_id"] = self.unique_id + "_power_consumption"
+                obj["default_entity_id"] = f"sensor." + (self.unique_id + "_power_consumption")
             else:
                 obj["object_id"] = self.unique_id + "_power_consumption"
         else:
@@ -104,7 +104,7 @@ class Outlet(Device):
                 "icon": "mdi:power-socket-de"
             }
             if self.check_ha_core_version("2025.10.1"):
-                obj["default_entity_id"] = self.unique_id + "_stanby_cutoff"
+                obj["default_entity_id"] = f"switch." + (self.unique_id + "_stanby_cutoff")
             else:
                 obj["object_id"] = self.unique_id + "_stanby_cutoff"
         else:

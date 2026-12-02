@@ -55,7 +55,7 @@ class Thermostat(Device):
             "precision": 1,
         }
         if self.check_ha_core_version("2025.10.1"):
-            obj["default_entity_id"] = self.unique_id
+            obj["default_entity_id"] = f"climate." + (self.unique_id)
         else:
             obj["object_id"] = self.unique_id
         self.mqtt_client.publish(topic, json.dumps(obj), 1, retain)

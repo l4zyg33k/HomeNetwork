@@ -177,7 +177,7 @@ class SubPhone(Device):
             "icon": "mdi:door-closed-lock",
         }
         if self.check_ha_core_version("2025.10.1"):
-            obj["default_entity_id"] = self.unique_id + "_doorlock"
+            obj["default_entity_id"] = f"lock." + (self.unique_id + "_doorlock")
         else:
             obj["object_id"] = self.unique_id + "_doorlock"
         self.mqtt_client.publish(topic, json.dumps(obj), 1, retain)
@@ -198,7 +198,7 @@ class SubPhone(Device):
             "icon": "mdi:door-closed-lock",
         }
         if self.check_ha_core_version("2025.10.1"):
-            obj["default_entity_id"] = self.unique_id + "_lock_front"
+            obj["default_entity_id"] = f"lock." + (self.unique_id + "_lock_front")
         else:
             obj["object_id"] = self.unique_id + "_lock_front"
         self.mqtt_client.publish(topic, json.dumps(obj), 1)
@@ -214,7 +214,7 @@ class SubPhone(Device):
             "device_class": "sound",
         }
         if self.check_ha_core_version("2025.10.1"):
-            obj["default_entity_id"] = self.unique_id + "_ringing_front"
+            obj["default_entity_id"] = f"binary_sensor." + (self.unique_id + "_ringing_front")
         else:
             obj["object_id"] = self.unique_id + "_ringing_front"
         self.mqtt_client.publish(topic, json.dumps(obj), 1)
@@ -234,7 +234,7 @@ class SubPhone(Device):
             "icon": "mdi:door-closed-lock",
         }
         if self.check_ha_core_version("2025.10.1"):
-            obj["default_entity_id"] = self.unique_id + "_lock_communal"
+            obj["default_entity_id"] = f"lock." + (self.unique_id + "_lock_communal")
         else:
             obj["object_id"] = self.unique_id + "_lock_communal"
         self.mqtt_client.publish(topic, json.dumps(obj), 1)
@@ -250,7 +250,7 @@ class SubPhone(Device):
             "device_class": "sound",
         }
         if self.check_ha_core_version("2025.10.1"):
-            obj["default_entity_id"] = self.unique_id + "_ringing_communal"
+            obj["default_entity_id"] = f"binary_sensor." + (self.unique_id + "_ringing_communal")
         else:
             obj["object_id"] = self.unique_id + "_ringing_communal"
         self.mqtt_client.publish(topic, json.dumps(obj), 1)
@@ -267,7 +267,7 @@ class SubPhone(Device):
             "icon": "mdi:door-open"
         }
         if self.check_ha_core_version("2025.10.1"):
-            obj["default_entity_id"] = self.unique_id + "_auto_open_front"
+            obj["default_entity_id"] = f"switch." + (self.unique_id + "_auto_open_front")
         else:
             obj["object_id"] = self.unique_id + "_auto_open_front"
         self.mqtt_client.publish(topic, json.dumps(obj), 1)
@@ -284,7 +284,7 @@ class SubPhone(Device):
             "icon": "mdi:door-open"
         }
         if self.check_ha_core_version("2025.10.1"):
-            obj["default_entity_id"] = self.unique_id + "_auto_open_communal"
+            obj["default_entity_id"] = f"switch." + (self.unique_id + "_auto_open_communal")
         else:
             obj["object_id"] = self.unique_id + "_auto_open_communal"
         self.mqtt_client.publish(topic, json.dumps(obj), 1)

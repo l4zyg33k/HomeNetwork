@@ -36,7 +36,7 @@ class HEMS(Device):
             "state_class": "measurement"
         }
         if self.check_ha_core_version("2025.10.1"):
-            obj["default_entity_id"] = self.unique_id + "_electricity_current"
+            obj["default_entity_id"] = f"sensor." + (self.unique_id + "_electricity_current")
         else:
             obj["object_id"] = self.unique_id + "_electricity_current"
         self.mqtt_client.publish(topic, json.dumps(obj), 1, retain)

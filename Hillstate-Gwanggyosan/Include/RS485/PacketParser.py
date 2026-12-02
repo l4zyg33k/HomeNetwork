@@ -678,8 +678,8 @@ class PacketParser:
             if state_h == 0x0:
                 if state_l == 0x1:  # packet[8] = 0x01
                     moving_state = 1
-                else:  # packet[8] = 0x00
-                    pass
+                else:  # packet[8] = 0x00 (idle) or 0x05/0x06 (calling before moving)
+                    command_state = state_l
             elif state_h == 0xA:  # packet[8] = 0xA*
                 command_state = state_l
                 moving_state = 5

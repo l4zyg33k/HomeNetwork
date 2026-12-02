@@ -750,7 +750,7 @@ class Home:
                         elif tag_name == 'elevator':
                             device = Elevator(name, index, room, topic_prefix=self.mqtt_topic_prefix)
                             packet_call_type_node = dev_node.find('packet_call_type')
-                            packet_call_type = int(packet_call_type_node.text) if packet_call_type_node is not None else 0
+                            packet_call_type = int(packet_call_type_node.text) if packet_call_type_node is not None else 1
                             device.setPacketCallType(packet_call_type)
                             check_command_method_node = dev_node.find('check_command_method')
                             check_command_method = int(check_command_method_node.text) if check_command_method_node is not None else 0
@@ -1975,7 +1975,7 @@ class Home:
                     entry_info['type'] = 'ventilator'
                 elif dev_type is DeviceType.ELEVATOR:
                     entry_info['type'] = 'elevator'
-                    entry_info['packet_call_type'] = 0
+                    entry_info['packet_call_type'] = 1
                     entry_info['check_command_method'] = 0
                     entry_info['packet_command_call_down_value'] = 6
                 elif dev_type is DeviceType.SUBPHONE:

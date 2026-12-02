@@ -79,7 +79,7 @@ class Elevator(Device):
     time_call_started: float = 0.
     time_threshold_check_duration: float = 10.
 
-    packet_call_type: int = 0
+    packet_call_type: int = 1
     packet_command_call_down_value: int = 6  # 하행 호출 명령값 (default = 6, imazu 7인 경우가 있음?)
 
     state_call: int = 0  # 미니월패드 호출중 상태, 0 = idle, 5 = 상행호출중(미지원), 6 = 하행호출중
@@ -166,8 +166,7 @@ class Elevator(Device):
         
         # 호출 스위치 및 도착 알림용 센서를 위해 디바이스 정보를 각각 발행해야 한다
         topic = f'{self.ha_discovery_prefix}/switch/{self.unique_id}_calldown/config'
-        # payload_on_template = '{ "state": ' + f'{self.packet_command_call_down_value}' + ' }'
-        payload_on_template = '{ "state": 6 }'
+        payload_on_template = '{ "state": ' + f'{self.packet_command_call_down_value}' + ' }'
         obj = {
             "name": self.name + " Call (Down)",
             "unique_id": self.unique_id + "_calldown",
@@ -179,7 +178,7 @@ class Elevator(Device):
             "icon": "mdi:elevator"
         }
         if self.check_ha_core_version("2025.10.1"):
-            obj["default_entity_id"] = self.unique_id + "_calldown"
+            obj["default_entity_id"] = f"switch." + (self.unique_id + "_calldown")
         else:
             obj["object_id"] = self.unique_id + "_calldown"
         self.mqtt_client.publish(topic, json.dumps(obj), 1, retain)
@@ -199,7 +198,7 @@ class Elevator(Device):
             "icon": "mdi:elevator-passenger"
         }
         if self.check_ha_core_version("2025.10.1"):
-            obj["default_entity_id"] = self.unique_id + "_arrived"
+            obj["default_entity_id"] = f"sensor." + (self.unique_id + "_arrived")
         else:
             obj["object_id"] = self.unique_id + "_arrived"
         self.mqtt_client.publish(topic, json.dumps(obj), 1, retain)
@@ -284,7 +283,7 @@ class Elevator(Device):
                 "icon": "mdi:counter"
             }
             if self.check_ha_core_version("2025.10.1"):
-                obj["default_entity_id"] = self.unique_id + f"_{ev_dev_idx}_floor"
+                obj["default_entity_id"] = f"sensor." + (self.unique_id + f"_{ev_dev_idx}_floor")
             else:
                 obj["object_id"] = self.unique_id + f"_{ev_dev_idx}_floor"
             self.mqtt_client.publish(topic, json.dumps(obj), 1, retain)
@@ -298,7 +297,7 @@ class Elevator(Device):
                 "icon": "mdi:swap-vertical-bold"
             }
             if self.check_ha_core_version("2025.10.1"):
-                obj["default_entity_id"] = self.unique_id + f"_{ev_dev_idx}_direction"
+                obj["default_entity_id"] = f"sensor." + (self.unique_id + f"_{ev_dev_idx}_direction")
             else:
                 obj["object_id"] = self.unique_id + f"_{ev_dev_idx}_direction"
             self.mqtt_client.publish(topic, json.dumps(obj), 1, retain)
